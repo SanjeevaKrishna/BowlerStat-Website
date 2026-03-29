@@ -670,10 +670,106 @@
 
   const MAX_RUNS = 20; // Chart scale ceiling
 
+  // =============================================
+  //  ⭐ MATCH DATA — EDIT THIS SECTION DAILY ⭐
+  //  Same structure as matches.json
+  //  (This copy works when opened directly on your computer)
+  // =============================================
+  const MATCH_DATA = {
+    "site": {
+      "name": "BowlStat IPL",
+      "tagline": "India's #1 Bowler Analytics Platform",
+      "description": "Deep dive into IPL bowler performance.",
+      "adsensePublisherId": "ca-pub-XXXXXXXXXXXXXXXXX"
+    },
+    "liveMatch": {
+      "id": "rcb-vs-srh-2025-match1",
+      "title": "RCB vs SRH",
+      "subtitle": "IPL 2025 · Match 1",
+      "venue": "M. Chinnaswamy Stadium, Bengaluru",
+      "date": "2025-03-22",
+      "isLive": true,
+      "status": "SRH Innings In Progress",
+      "team1": {
+        "name": "Royal Challengers Bengaluru",
+        "shortName": "RCB",
+        "color": "#EC1C24",
+        "secondaryColor": "#FFD700",
+        "score": "235/6",
+        "overs": "20",
+        "inningsDescription": "RCB bowled very well in this match. Their pacers exploited the early morning conditions perfectly, keeping SRH batters under constant pressure. Krunal and Bhuvneshwar shared 4 wickets between them.",
+        "bowlers": [
+          { "name": "Krunal Pandya", "overs": [12, 15, 12, 8], "wickets": [0, 0, 0, 0] },
+          { "name": "Bhuvneshwar Kumar", "overs": [13, 9, 7, 8], "wickets": [1, 0, 0, 0] },
+          { "name": "Swapnil Singh", "overs": [13, 13, 10, 8], "wickets": [0, 0, 0, 0] },
+          { "name": "Hazlewood", "overs": [13, 13, 14, 9], "wickets": [0, 0, 1, 0] },
+          { "name": "Vickey", "overs": [13, 9, 10, 8], "wickets": [0, 0, 0, 0] }
+        ]
+      },
+      "team2": {
+        "name": "Sunrisers Hyderabad",
+        "shortName": "SRH",
+        "color": "#F7A721",
+        "secondaryColor": "#E8461A",
+        "score": "189/8",
+        "overs": "18.3",
+        "inningsDescription": "SRH made it a close contest chasing 236. Patel and Jagdev gave a solid opening stand before the middle order collapsed. Harshal Patel bowled an exceptional spell.",
+        "bowlers": [
+          { "name": "Patel", "overs": [14, 16, 8, 6], "wickets": [0, 1, 0, 0] },
+          { "name": "Jagdev", "overs": [16, 9, 8, 6], "wickets": [1, 0, 0, 0] },
+          { "name": "Harshal Patel", "overs": [9, 9, 8, 8], "wickets": [0, 0, 1, 0] },
+          { "name": "Chadha", "overs": [8, 6, 9, 6], "wickets": [0, 0, 0, 0] },
+          { "name": "Markram", "overs": [14, 10, 12, 8], "wickets": [0, 0, 1, 0] }
+        ]
+      }
+    },
+    "pastMatches": [
+      {
+        "id": "mi-vs-csk-2025-match0",
+        "title": "MI vs CSK",
+        "subtitle": "IPL 2025 · Season Opener",
+        "venue": "Wankhede Stadium, Mumbai",
+        "date": "2025-03-21",
+        "isLive": false,
+        "status": "MI Won by 14 Runs",
+        "team1": {
+          "name": "Mumbai Indians", "shortName": "MI", "color": "#004BA0", "secondaryColor": "#D4AF37",
+          "score": "198/5", "overs": "20",
+          "inningsDescription": "Mumbai Indians posted a commanding total riding on explosive hitting in the death overs.",
+          "bowlers": [
+            { "name": "Jasprit Bumrah", "overs": [6, 8, 7, 12], "wickets": [1, 0, 0, 0] },
+            { "name": "Trent Boult", "overs": [10, 7, 8, 6], "wickets": [0, 1, 0, 0] },
+            { "name": "Piyush Chawla", "overs": [8, 9, 10, 7], "wickets": [0, 0, 1, 0] },
+            { "name": "Hardik Pandya", "overs": [7, 6, 8, 9], "wickets": [0, 0, 0, 1] }
+          ]
+        },
+        "team2": {
+          "name": "Chennai Super Kings", "shortName": "CSK", "color": "#FDB913", "secondaryColor": "#004B8D",
+          "score": "184/7", "overs": "20",
+          "inningsDescription": "CSK fell 14 runs short despite a valiant Dhoni cameo.",
+          "bowlers": [
+            { "name": "Deepak Chahar", "overs": [8, 10, 7, 6], "wickets": [1, 0, 0, 0] },
+            { "name": "R Jadeja", "overs": [6, 7, 8, 9], "wickets": [0, 1, 0, 0] },
+            { "name": "Mukesh Choudhary", "overs": [10, 8, 9, 7], "wickets": [0, 0, 1, 0] },
+            { "name": "Tushar Deshpande", "overs": [9, 8, 7, 10], "wickets": [0, 0, 0, 1] }
+          ]
+        }
+      }
+    ]
+  };
+
   async function loadData() {
-    const res = await fetch('/data/matches.json');
-    const data = await res.json();
-    renderPage(data);
+    // Try fetching from JSON file first (works on Vercel)
+    // Falls back to inline data above (works when opened directly)
+    try {
+      const res = await fetch('./data/matches.json');
+      if (!res.ok) throw new Error('fetch failed');
+      const data = await res.json();
+      renderPage(data);
+    } catch (e) {
+      // Using inline data (local file mode)
+      renderPage(MATCH_DATA);
+    }
   }
 
   function renderPage(data) {
@@ -849,3 +945,4 @@
 
 </body>
 </html>
+
