@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===== SEO META TAGS ===== -->
+  <title>BowlStat IPL – Live Bowler Analytics & Over-by-Over Stats</title>
+  <meta name="description" content="BowlStat IPL tracks live IPL bowler performance with over-by-over run breakdowns, wicket maps, and economy analysis. The only site focusing on bowler stats." />
+  <meta name="keywords" content="IPL bowler stats, IPL 2025 live, bowling analysis, over by over runs, IPL wickets, RCB SRH bowlers, cricket statistics" />
+  <meta name="author" content="BowlStat IPL" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://bowlstatipl.vercel.app/" />
+
+  <!-- ===== OPEN GRAPH (WhatsApp / Facebook previews) ===== -->
+  <meta property="og:title" content="BowlStat IPL – Live Bowler Analytics" />
+  <meta property="og:description" content="India's #1 IPL bowler stats platform. Over-by-over run analysis, wicket maps, economy charts." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bowlstatipl.vercel.app/" />
+  <meta property="og:image" content="https://bowlstatipl.vercel.app/og-image.png" />
+  <meta property="og:site_name" content="BowlStat IPL" />
+
+  <!-- ===== TWITTER CARD ===== -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BowlStat IPL – Live Bowler Analytics" />
+  <meta name="twitter:description" content="IPL bowler performance stats — over-by-over breakdowns, wickets, economy." />
+
+  <!-- ===== JSON-LD STRUCTURED DATA (Google Rich Results) ===== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SportsOrganization",
+    "name": "BowlStat IPL",
+    "url": "https://bowlstatipl.vercel.app/",
+    "description": "IPL bowler analytics platform with live over-by-over run data",
+    "sport": "Cricket"
+  }
+  </script>
+
+  <!-- ===== GOOGLE ADSENSE — DO NOT EDIT THIS BLOCK ===== -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+  <!-- ===== FONTS ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== RESET & ROOT ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --surface2: #1a1a26;
+      --border: #2a2a3a;
+      --text: #e8e8f0;
+      --muted: #8888aa;
+      --accent: #00e5ff;
+      --green: #00ff88;
+      --red: #ff4455;
+      --gold: #ffd700;
+      --radius: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ===== HEADER / NAV ===== */
+    header {
+      background: linear-gradient(135deg, #0d0d18 0%, #12121f 100%);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0 16px;
+    }
+
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 2px;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--gold); }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-left: 20px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover, nav a.active { color: var(--accent); }
+
+    .live-pill {
+      background: var(--red);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 2px 7px;
+      border-radius: 20px;
+      margin-left: 6px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+    /* ===== MAIN LAYOUT ===== */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    /* ===== LIVE MATCH HERO ===== */
+    .match-hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .match-hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--red), var(--accent), var(--gold));
+    }
+
+    .match-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .match-badge {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .match-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 3px;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .scoreline {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .score-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .team-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .score-val {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+    }
+
+    .score-name {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* ===== AD BANNER ===== */
+    .ad-banner {
+      background: var(--surface2);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      overflow: hidden;
+      min-height: 90px;
+    }
+
+    .ad-banner ins {
+      display: block;
+      width: 100%;
+    }
+
+    /* ===== SECTION HEADER ===== */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 2px;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ===== INNINGS CARD ===== */
+    .innings-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .innings-team-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .team-color-bar {
+      width: 4px;
+      height: 36px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .innings-team-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+    }
+
+    .innings-team-score {
+      margin-left: auto;
+      text-align: right;
+    }
+
+    .innings-team-score .score {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+    }
+
+    .innings-team-score .overs {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* ===== HISTOGRAM ===== */
+    .histogram-wrapper {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+
+    .histogram {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      min-width: max-content;
+      padding: 0 4px;
+    }
+
+    .bowler-group {
+      display: flex;
+      gap: 2px;
+      align-items: flex-end;
+      position: relative;
+    }
+
+    .bowler-label {
+      position: absolute;
+      bottom: -36px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.6rem;
+      color: var(--muted);
+      white-space: nowrap;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      text-align: center;
+      max-width: 80px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      position: relative;
+    }
+
+    .bar {
+      width: 28px;
+      border-radius: 4px 4px 0 0;
+      transition: opacity 0.2s;
+      position: relative;
+      cursor: pointer;
+      min-height: 4px;
+    }
+
+    .bar:hover { opacity: 0.8; }
+
+    .bar-val {
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: var(--text);
+      text-align: center;
+      line-height: 1;
+    }
+
+    .wicket-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--red);
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+      position: absolute;
+      top: -5px;
+      right: -3px;
+      font-size: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 900;
+    }
+
+    .histogram-separator {
+      width: 1px;
+      background: var(--border);
+      align-self: stretch;
+      margin: 0 6px;
+    }
+
+    .histogram-labels {
+      margin-top: 44px;
+      display: flex;
+      gap: 4px;
+      min-width: max-content;
+      padding: 0 4px;
+    }
+
+    /* ===== OVER LEGEND ===== */
+    .over-legend {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    /* ===== INNINGS DESCRIPTION (AD SPACE) ===== */
+    .innings-description {
+      background: var(--surface2);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 16px;
+      margin: 16px 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .innings-ad {
+      margin-top: 12px;
+      background: var(--surface2);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: var(--border);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ===== PAST MATCHES ===== */
+    .past-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .past-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .past-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-decoration: none;
+      color: var(--text);
+      display: block;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .past-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .past-card-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+
+    .past-card-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .past-card-result {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    .past-card-teams {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .past-team-chip {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 40px 16px 24px;
+      margin-top: 60px;
+    }
+
+    .footer-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    @media (min-width: 600px) {
+      .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .footer-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.6;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .footer-heading {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 8px; }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 480px) {
+      .match-title { font-size: 1.5rem; }
+      .bar { width: 22px; }
+      nav a { display: none; }
+      nav a.mobile-show { display: inline; }
+    }
+
+    /* ===== SCROLL FADE IN ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in:nth-child(1) { animation-delay: 0.05s }
+    .fade-in:nth-child(2) { animation-delay: 0.1s }
+    .fade-in:nth-child(3) { animation-delay: 0.15s }
+    .fade-in:nth-child(4) { animation-delay: 0.2s }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="nav-inner">
+    <a href="/" class="logo">Bowl<span>Stat</span> IPL</a>
+    <nav>
+      <a href="/" class="active mobile-show">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="#">Archive</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== MAIN ===== -->
+<main id="app">
+  <!-- Content loaded by JavaScript from matches.json -->
+  <div style="text-align:center; padding:60px 0; color:var(--muted)">Loading match data...</div>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">BowlStat IPL</div>
+        <p class="footer-desc">India's only cricket analytics platform focused entirely on bowler performance. We track every over, every wicket, every economy rate — so you don't have to.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Navigate</div>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about.html">About Us</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/disclaimer.html">Disclaimer</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">IPL 2025</div>
+        <ul class="footer-links">
+          <li><a href="#">RCB Bowlers</a></li>
+          <li><a href="#">SRH Bowlers</a></li>
+          <li><a href="#">MI Bowlers</a></li>
+          <li><a href="#">CSK Bowlers</a></li>
+          <li><a href="#">Match Archive</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 BowlStat IPL. All rights reserved.</span>
+      <span>Not affiliated with BCCI or IPL.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== JAVASCRIPT ENGINE ===== -->
+<script>
+  // =============================================
+  //  BOWLSTAT IPL — MAIN ENGINE
+  //  Reads matches.json and builds the full page
+  // =============================================
+
+  const MAX_RUNS = 20; // Chart scale ceiling
+
+  async function loadData() {
+    const res = await fetch('/data/matches.json');
+    const data = await res.json();
+    renderPage(data);
+  }
+
+  function renderPage(data) {
+    const app = document.getElementById('app');
+    const live = data.liveMatch;
+    const past = data.pastMatches || [];
+
+    app.innerHTML = `
+      ${renderMatchHero(live)}
+      ${renderTopAd(data.site.adsensePublisherId)}
+      ${renderInnings(live.team1, live.team2.color, data.site.adsensePublisherId)}
+      ${renderInningsAd(data.site.adsensePublisherId, 'innings1')}
+      ${renderInnings(live.team2, live.team1.color, data.site.adsensePublisherId)}
+      ${renderInningsAd(data.site.adsensePublisherId, 'innings2')}
+      ${renderPastMatches(past)}
+    `;
+  }
+
+  function renderMatchHero(match) {
+    return `
+    <div class="match-hero fade-in">
+      <div class="match-meta">
+        ${match.isLive ? '<span class="match-badge" style="color:#ff4455;border-color:#ff4455">● LIVE</span>' : ''}
+        <span class="match-badge">${match.subtitle}</span>
+        <span class="match-badge">${match.venue}</span>
+      </div>
+      <div class="match-title">${match.title}</div>
+      <div class="scoreline">
+        <div class="score-block">
+          <div class="team-dot" style="background:${match.team1.color}"></div>
+          <div>
+            <div class="score-name">${match.team1.shortName}</div>
+            <div class="score-val" style="color:${match.team1.color}">${match.team1.score} <span style="font-size:0.9rem;color:var(--muted)">(${match.team1.overs} ov)</span></div>
+          </div>
+        </div>
+        <div style="color:var(--border);font-size:1.5rem">vs</div>
+        <div class="score-block">
+          <div class="team-dot" style="background:${match.team2.color}"></div>
+          <div>
+            <div class="score-name">${match.team2.shortName}</div>
+            <div class="score-val" style="color:${match.team2.color}">${match.team2.score} <span style="font-size:0.9rem;color:var(--muted)">(${match.team2.overs} ov)</span></div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:10px;font-size:0.8rem;color:var(--muted)">${match.status}</div>
+    </div>`;
+  }
+
+  function renderTopAd(pubId) {
+    return `
+    <div class="ad-banner">
+      <!-- GOOGLE ADSENSE — TOP BANNER — DO NOT EDIT -->
+      <ins class="adsbygoogle"
+        style="display:block"
+        data-ad-client="${pubId}"
+        data-ad-slot="TOP_BANNER_SLOT_ID"
+        data-ad-format="auto"
+        data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});<\/script>
+    </div>`;
+  }
+
+  function renderInnings(team, accentColor, pubId) {
+    const maxRun = Math.max(...team.bowlers.flatMap(b => b.overs), 1);
+
+    return `
+    <div class="innings-card fade-in">
+      <div class="innings-team-header">
+        <div class="team-color-bar" style="background:${team.color}"></div>
+        <div>
+          <div style="font-size:0.7rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase">Bowling</div>
+          <div class="innings-team-name" style="color:${team.color}">${team.shortName} — ${team.name}</div>
+        </div>
+        <div class="innings-team-score">
+          <div class="score">${team.score}</div>
+          <div class="overs">${team.overs} overs</div>
+        </div>
+      </div>
+
+      <div class="over-legend">
+        <span><span class="legend-dot"></span> Wicket Over</span>
+        <span style="color:var(--muted)">Each bar = 1 over | Scroll →</span>
+      </div>
+
+      <div class="histogram-wrapper">
+        <div class="histogram" id="hist-${team.shortName}">
+          ${renderBowlerBars(team.bowlers, team.color, maxRun)}
+        </div>
+      </div>
+
+      <div class="innings-description">
+        <strong style="color:var(--text)">📋 Match Note:</strong> ${team.inningsDescription}
+      </div>
+    </div>`;
+  }
+
+  function renderBowlerBars(bowlers, color, maxRun) {
+    const scale = 120 / (maxRun || 1);
+    let html = '';
+
+    bowlers.forEach((bowler, bi) => {
+      if (bi > 0) html += '<div class="histogram-separator"></div>';
+
+      html += `<div class="bowler-group" style="position:relative">`;
+
+      bowler.overs.forEach((runs, oi) => {
+        const h = Math.max(Math.round(runs * scale), 6);
+        const isWicket = bowler.wickets && bowler.wickets[oi] === 1;
+        const barColor = isWicket
+          ? `linear-gradient(to top, ${color}, #ff4455)`
+          : `linear-gradient(to top, ${color}88, ${color})`;
+
+        html += `
+        <div class="bar-col">
+          <div class="bar-val">${runs}</div>
+          <div class="bar" style="height:${h}px;background:${barColor}" title="${bowler.name} Over ${oi+1}: ${runs} runs${isWicket ? ' 🎯 WICKET' : ''}">
+            ${isWicket ? '<div class="wicket-dot">W</div>' : ''}
+          </div>
+        </div>`;
+      });
+
+      // Economy summary
+      const totalRuns = bowler.overs.reduce((a,b)=>a+b, 0);
+      const econ = (totalRuns / bowler.overs.length).toFixed(1);
+
+      html += `
+        <div class="bowler-label">${bowler.name}<br><span style="color:var(--gold)">${econ} eco</span></div>
+      </div>`;
+    });
+
+    return html;
+  }
+
+  function renderInningsAd(pubId, slot) {
+    return `
+    <div class="ad-banner" style="margin-bottom:24px">
+      <!-- GOOGLE ADSENSE — BETWEEN INNINGS — DO NOT EDIT -->
+      <ins class="adsbygoogle"
+        style="display:block"
+        data-ad-client="${pubId}"
+        data-ad-slot="INNINGS_AD_SLOT_${slot.toUpperCase()}"
+        data-ad-format="auto"
+        data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});<\/script>
+    </div>`;
+  }
+
+  function renderPastMatches(matches) {
+    if (!matches.length) return '';
+
+    const cards = matches.map(m => `
+      <a href="/match/${m.id}.html" class="past-card fade-in">
+        <div class="past-card-title">${m.title}</div>
+        <div class="past-card-sub">${m.subtitle} · ${m.date}</div>
+        <div class="past-card-result">${m.status}</div>
+        <div class="past-card-teams">
+          <span class="past-team-chip" style="background:${m.team1.color}22;color:${m.team1.color};border:1px solid ${m.team1.color}44">${m.team1.shortName}</span>
+          <span class="past-team-chip" style="background:${m.team2.color}22;color:${m.team2.color};border:1px solid ${m.team2.color}44">${m.team2.shortName}</span>
+        </div>
+      </a>
+    `).join('');
+
+    return `
+    <div class="section-header fade-in">
+      <div class="section-title">📁 Past Matches</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="past-grid">${cards}</div>`;
+  }
+
+  loadData();
+</script>
+
+</body>
+</html>
